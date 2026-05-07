@@ -12,6 +12,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import ProductCard from '../components/ProductCard';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { fetchProducts } from '../redux/slices/productSlice';
 import { logoutUser } from '../redux/slices/authSlice';
 
@@ -40,7 +41,7 @@ export default function HomeScreen({ navigation }) {
   }, [items, query]);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Products</Text>
         <TouchableOpacity
@@ -56,6 +57,7 @@ export default function HomeScreen({ navigation }) {
         value={query}
         onChangeText={setQuery}
         style={styles.search}
+        placeholderTextColor={'#9ca3af'}
       />
 
       {loading && items.length === 0 ? (
@@ -80,7 +82,7 @@ export default function HomeScreen({ navigation }) {
           }
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -101,6 +103,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: '#e5e7eb',
+    color: '#374151',
     marginBottom: 8,
   },
   logout: { padding: 8 },

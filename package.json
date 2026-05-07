@@ -20,6 +20,7 @@
     "react-native": "0.85.3",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-screens": "^4.24.0",
+    "react-native-system-navigation-bar": "^2.8.0",
     "react-redux": "^9.2.0"
   },
   "devDependencies": {

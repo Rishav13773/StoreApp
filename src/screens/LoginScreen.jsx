@@ -32,6 +32,7 @@ export default function LoginScreen() {
         style={styles.input}
         keyboardType="email-address"
         autoCapitalize="none"
+        placeholderTextColor={'#9ca3af'}
       />
 
       <TextInput
@@ -40,6 +41,7 @@ export default function LoginScreen() {
         value={password}
         onChangeText={setPassword}
         style={styles.input}
+        placeholderTextColor={'#9ca3af'}
       />
 
       <TouchableOpacity
@@ -77,11 +79,12 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: '#fff',
-    padding: 12,
+    padding: 14,
     borderRadius: 8,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: '#eee',
+    color: '#333',
   },
   button: {
     backgroundColor: '#3b82f6',

@@ -10,6 +10,7 @@ import React, { useEffect } from 'react';
 
 import AppNavigator from './src/navigation/AppNavigator';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import SystemNavigationBar from 'react-native-system-navigation-bar';
 import { enableScreens } from 'react-native-screens';
 import { loadTokensFromStorage } from './src/redux/slices/authSlice';
 import { store } from './src/redux/store';
@@ -23,6 +24,7 @@ function AppContent() {
 
   useEffect(() => {
     store.dispatch(loadTokensFromStorage());
+    SystemNavigationBar.setNavigationColor('transparent'); // use this
   }, []);
 
   if (isInitializing) {
@@ -35,7 +37,7 @@ function AppContent() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <StatusBar backgroundColor="#fff" barStyle="dark-content" />
       <AppNavigator />
     </View>
   );
